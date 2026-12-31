@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeetRoom New Year Prank</title>
+<meta name="claude:search" content="A playful mock online meeting room with a video grid, mic and camera toggles, chat and a timer. Pressing Start Test reveals a New Year surprise with confetti.">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#10141c;color:#eef1f6;font:15px system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header,footer{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 16px;background:#181e29}
+main{flex:1;display:flex;flex-wrap:wrap;gap:12px;padding:12px}
+#grid{flex:3 1 320px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.tile{background:#222a38;border-radius:12px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.av{width:58px;height:58px;border-radius:50%;background:#4a6cf7;display:grid;place-items:center;font-size:24px}
+aside{flex:1 1 240px;background:#181e29;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+#log{flex:1;min-height:120px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+input{background:#10141c;color:inherit;border:1px solid #384357;border-radius:8px;padding:9px;width:100%}
+button{background:#2c3547;color:inherit;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+button.off{background:#c0392b}#start{background:#1fa463;font-weight:700}
+#party{position:fixed;inset:0;background:#0b0f18;display:none;place-content:center;text-align:center;padding:20px;gap:16px;overflow:hidden}
+#party h1{font-size:clamp(34px,9vw,80px);color:#ffd34e}#party p{font-size:clamp(18px,4vw,28px)}
+.c{position:absolute;top:-12px;width:9px;height:14px;animation:f linear infinite}@keyframes f{to{transform:translateY(105vh) rotate(720deg)}}
+</style></head><body>
+<header><strong>🎥 MeetRoom · Candidate Test</strong><span id="time">00:00</span></header>
+<main><div id="grid"></div>
+<aside><strong>Meeting chat</strong><div id="log"><div><b>Host:</b> Welcome! Press Start Test when you're ready.</div></div>
+<form id="chat"><input id="msg" placeholder="Type a message and press Enter" autocomplete="off"></form></aside></main>
+<footer><div><button data-t="Mic">🎤 Mic on</button> <button data-t="Camera">📷 Camera on</button> <button data-t="Hand">✋ Raise hand</button></div><button id="start">Start Test</button></footer>
+<div id="party"><h1>HAPPY NEW YEAR 🎉</h1><p>DARSHAN, YOU GOT PRANKED! 😜</p><p>Test result: 100% gullible, 100% awesome.</p><div><button id="back">Back to meeting</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+[["You","🙂"],["Host","🧑‍💼"],["Interviewer","👩‍💻"],["Observer","🧐"]].forEach(([n,e])=>$("grid").insertAdjacentHTML("beforeend",`<div class="tile" id="t-${n}"><div class="av">${e}</div><span>${n}</span></div>`));
+let s=0;setInterval(()=>{s++;$("time").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const off=b.classList.toggle("off"),t=b.dataset.t;
+b.textContent=t==="Mic"?(off?"🔇 Mic off":"🎤 Mic on"):t==="Camera"?(off?"🚫 Camera off":"📷 Camera on"):(off?"✋ Lower hand":"✋ Raise hand");
+if(t==="Camera")document.querySelector("#t-You .av").style.visibility=off?"hidden":"visible"});
+$("chat").onsubmit=e=>{e.preventDefault();const v=$("msg").value.trim();if(!v)return;const d=document.createElement("div");d.textContent="You: "+v;$("log").append(d);$("msg").value="";$("log").scrollTop=1e9};
+$("start").onclick=()=>{const p=$("party");p.style.display="grid";if(!p.querySelector(".c"))for(let i=0;i<90;i++){const c=document.createElement("i");c.className="c";c.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360},90%,60%);animation-duration:${2+Math.random()*3}s;animation-delay:${-Math.random()*5}s`;p.append(c)}};
+$("back").onclick=()=>$("party").style.display="none";
+</script></body></html>
